@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>รับ License — Page Control Center Pro</title>
+  <style>
+    :root{color-scheme:light;font-family:Inter,"Noto Sans Thai",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top left,#183f6b 0,#0b2743 42%,#071c30 100%);color:#10233a;display:grid;place-items:center;padding:24px}.card{width:min(720px,100%);background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.4);border-radius:24px;box-shadow:0 28px 80px rgba(0,0,0,.28);overflow:hidden}.top{padding:34px 38px 20px;text-align:center}.mark{width:72px;height:72px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#25c98c,#6ee7b7);color:#fff;font-size:40px;font-weight:800;box-shadow:0 14px 36px rgba(37,201,140,.34)}h1{margin:0;font-size:clamp(28px,5vw,40px);letter-spacing:-.02em}.lead{margin:10px auto 0;color:#5c6b7a;font-size:16px;line-height:1.65;max-width:560px}.body{padding:8px 38px 38px}.license{margin-top:18px;background:#f2f7fb;border:1px solid #dce8f2;border-radius:18px;padding:20px}.label{color:#607386;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.key{margin:9px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;font-size:clamp(18px,4vw,28px);line-height:1.45;word-break:break-word;color:#0c3158}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.meta{border:1px solid #e3ebf2;border-radius:14px;padding:14px 16px;background:#fff}.meta b{display:block;margin-top:4px;color:#17324d}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}button,a.button{appearance:none;border:0;border-radius:13px;min-height:48px;padding:0 20px;font:inherit;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.primary{background:#1167b1;color:#fff;box-shadow:0 10px 24px rgba(17,103,177,.24)}.secondary{background:#eaf2f8;color:#16456d}.note{margin:18px 0 0;color:#607386;line-height:1.65;font-size:14px}.status{margin:18px 0 0;padding:15px 16px;border-radius:14px;background:#fff8e8;border:1px solid #f4dfa3;color:#745a11}.spinner{width:44px;height:44px;margin:20px auto 0;border:5px solid #dce8f2;border-top-color:#1167b1;border-radius:50%;animation:spin .9s linear infinite}.hidden{display:none}.footer{padding:18px 38px 24px;border-top:1px solid #e5edf3;color:#718091;font-size:13px;text-align:center}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:560px){.top,.body,.footer{padding-left:22px;padding-right:22px}.grid{grid-template-columns:1fr}.actions>*{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="top">
+      <div id="mark" class="mark">…</div>
+      <h1 id="title">กำลังสร้าง License</h1>
+      <p id="lead" class="lead">ระบบได้รับการชำระเงินแล้วและกำลังออก License ให้อัตโนมัติ</p>
+      <div id="spinner" class="spinner" aria-label="กำลังประมวลผล"></div>
+    </section>
+    <section class="body">
+      <div id="status" class="status">อย่าปิดหน้านี้ ระบบจะตรวจสอบให้อัตโนมัติ</div>
+      <div id="result" class="hidden">
+        <div class="license">
+          <div class="label">License Key</div>
+          <div id="licenseKey" class="key"></div>
+          <div class="actions">
+            <button id="copyButton" class="primary" type="button">คัดลอก License Key</button>
+            <a class="button secondary" href="../">กลับไปเว็บไซต์</a>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="meta"><span class="label">แพ็กเกจ</span><b id="planName">-</b></div>
+          <div class="meta"><span class="label">อายุ License</span><b id="duration">-</b></div>
+          <div class="meta"><span class="label">อีเมลที่ชำระเงิน</span><b id="email">-</b></div>
+          <div class="meta"><span class="label">จำนวนเครื่อง</span><b>1 เครื่องต่อ 1 License</b></div>
+        </div>
+        <p class="note">กรุณาเก็บ License Key ไว้ในที่ปลอดภัย และอย่าเผยแพร่ภาพหน้าจอที่เห็น Key เต็ม</p>
+      </div>
+      <div id="errorActions" class="actions hidden">
+        <button id="retryButton" class="primary" type="button">ตรวจสอบอีกครั้ง</button>
+        <a class="button secondary" href="../">กลับไปเว็บไซต์</a>
+      </div>
+    </section>
+    <footer class="footer">Page Control Center Pro · ติดต่อ puttiwat.tg@gmail.com</footer>
+  </main>
+  <script>
+    const API_URL='https://aggqkqxvygllyizkinnv.supabase.co/functions/v1/license-delivery';
+    const params=new URLSearchParams(location.search);
+    const sessionId=params.get('session_id')||'';
+    const els={mark:document.getElementById('mark'),title:document.getElementById('title'),lead:document.getElementById('lead'),spinner:document.getElementById('spinner'),status:document.getElementById('status'),result:document.getElementById('result'),errorActions:document.getElementById('errorActions'),licenseKey:document.getElementById('licenseKey'),planName:document.getElementById('planName'),duration:document.getElementById('duration'),email:document.getElementById('email'),copyButton:document.getElementById('copyButton'),retryButton:document.getElementById('retryButton')};
+    let attempts=0;
+    let timer=null;
+    function showError(message){clearTimeout(timer);els.mark.textContent='!';els.title.textContent='ยังแสดง License ไม่ได้';els.lead.textContent=message;els.spinner.classList.add('hidden');els.status.classList.add('hidden');els.errorActions.classList.remove('hidden')}
+    function showSuccess(data){clearTimeout(timer);els.mark.textContent='✓';els.title.textContent='ชำระเงินสำเร็จ';els.lead.textContent='License ของคุณพร้อมใช้งานแล้ว คัดลอกเก็บไว้และนำไปกรอกในโปรแกรม';els.spinner.classList.add('hidden');els.status.classList.add('hidden');els.errorActions.classList.add('hidden');els.result.classList.remove('hidden');els.licenseKey.textContent=data.license_key;els.planName.textContent=data.plan_name;els.duration.textContent=`${data.duration_days} วัน เริ่มนับเมื่อเปิดใช้งานครั้งแรก`;els.email.textContent=data.email_masked;history.replaceState(null,document.title,location.pathname)}
+    async function check(){
+      if(!/^cs_(?:test_|live_)?[A-Za-z0-9_]{10,220}$/.test(sessionId)){showError('ลิงก์รับ License ไม่สมบูรณ์ กรุณากลับไปชำระเงินจากหน้าราคาอีกครั้ง');return}
+      attempts+=1;
+      try{
+        const response=await fetch(`${API_URL}?session_id=${encodeURIComponent(sessionId)}`,{method:'GET',cache:'no-store',headers:{Accept:'application/json'}});
+        const data=await response.json();
+        if(response.ok&&data.ready===true){showSuccess(data);return}
+        if((response.status===202||data.code==='LICENSE_PENDING')&&attempts<25){timer=setTimeout(check,1400);return}
+        showError('ระบบยังสร้าง License ไม่เสร็จ การชำระเงินจะไม่สูญหาย กรุณากดตรวจสอบอีกครั้ง')
+      }catch(error){if(attempts<25){timer=setTimeout(check,1600);return}showError('เชื่อมต่อระบบ License ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง')}
+    }
+    els.copyButton.addEventListener('click',async()=>{const value=els.licenseKey.textContent.trim();try{await navigator.clipboard.writeText(value);els.copyButton.textContent='คัดลอกแล้ว ✓'}catch{const range=document.createRange();range.selectNodeContents(els.licenseKey);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);els.copyButton.textContent='เลือก Key แล้ว กด Ctrl+C'}});
+    els.retryButton.addEventListener('click',()=>{attempts=0;els.errorActions.classList.add('hidden');els.spinner.classList.remove('hidden');els.status.classList.remove('hidden');els.mark.textContent='…';els.title.textContent='กำลังสร้าง License';els.lead.textContent='ระบบกำลังตรวจสอบการชำระเงินและออก License ให้อัตโนมัติ';check()});
+    check();
+  </script>
+</body>
+</html>
